@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">Cartoon Clipper</title>
+  <desc id="description">A cyan and violet film frame with a play symbol and clipping marks.</desc>
+  <defs>
+    <linearGradient id="background" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#132B46"/>
+      <stop offset="1" stop-color="#07111F"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="112" y1="112" x2="408" y2="408" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4FE1DF"/>
+      <stop offset="0.56" stop-color="#63B9FF"/>
+      <stop offset="1" stop-color="#A486FF"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#000814" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#background)"/>
+  <circle cx="104" cy="82" r="118" fill="#328CFF" opacity="0.13"/>
+  <circle cx="434" cy="432" r="142" fill="#9E7CFF" opacity="0.10"/>
+  <g filter="url(#shadow)">
+    <rect x="91" y="110" width="330" height="292" rx="48" fill="#0D1E31" stroke="url(#accent)" stroke-width="12"/>
+    <path d="M91 179h330M91 333h330" stroke="url(#accent)" stroke-width="10" opacity="0.92"/>
+    <path d="M136 110v69M200 110v69M312 110v69M376 110v69M136 333v69M200 333v69M312 333v69M376 333v69" stroke="url(#accent)" stroke-width="10" opacity="0.78"/>
+    <path d="M226 218c0-11 12-18 22-12l76 44c10 6 10 20 0 26l-76 44c-10 6-22-1-22-12v-90Z" fill="url(#accent)"/>
+  </g>
+  <path d="M69 230h62M69 282h62M381 230h62M381 282h62" stroke="#7CE8EB" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="69" cy="230" r="9" fill="#7CE8EB"/>
+  <circle cx="69" cy="282" r="9" fill="#7CE8EB"/>
+  <circle cx="443" cy="230" r="9" fill="#A88CFF"/>
+  <circle cx="443" cy="282" r="9" fill="#A88CFF"/>
+</svg>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+  <Name>Cartoon Clipper</Name>
+  <Repository>ghcr.io/tbritton0826/cartoon-clipper:latest</Repository>
+  <Registry>https://github.com/tbritton0826/cartoon-clipper/pkgs/container/cartoon-clipper</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Icon>https://raw.githubusercontent.com/tbritton0826/cartoon-clipper/main/Assets/cartoon-clipper.png</Icon>
+  <WebUI>http://[IP]:[PORT:1124]/</WebUI>
+  <Overview>Self-hosted vertical video clipper with per-show trimming, source authorization, and optional Facebook Reels publishing. Bring your own media and distribution rights. Persistent media and settings use one /data mapping; automatic publishing starts off.</Overview>
+  <Support>https://github.com/tbritton0826/cartoon-clipper/issues</Support>
+  <Project>https://github.com/tbritton0826/cartoon-clipper</Project>
+  <TemplateURL>https://raw.githubusercontent.com/tbritton0826/cartoon-clipper/main/templates/cartoon-clipper.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/tbritton0826/cartoon-clipper/main/README.md</ReadMe>
+  <Category>MediaApp:Video</Category>
+  <Requires>Store substantial media on a share with enough free space. Protect the dashboard with an authenticated HTTPS reverse proxy for remote publishing controls. No media or Page token is bundled.</Requires>
+  <Changes>V1.3.1: 90-second clip defaults, source authorization, duplicate-safe Page publishing, and guarded 90-second Reel trial.</Changes>
+  <License>MIT</License>
+  <Config Name="WebUI Port" Target="1124" Default="1124" Mode="tcp" Description="Dashboard HTTP port. Publishing controls require loopback or a configured trusted HTTPS proxy." Type="Port" Display="always" Required="true" Mask="false">1124</Config>
+  <Config Name="Persistent data" Target="/data" Default="/mnt/user/appdata/cartoon-clipper" Mode="rw" Description="One persistent path for Config, Input, Output, Processed, Status, and temporary jobs. You may choose a larger share." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/cartoon-clipper</Config>
+  <Config Name="Time zone" Target="TZ" Default="Etc/UTC" Mode="" Description="Container time zone." Type="Variable" Display="advanced" Required="false" Mask="false">Etc/UTC</Config>
+  <Config Name="Maximum upload bytes" Target="CARTOON_CLIPPER_MAX_UPLOAD_BYTES" Default="268435456000" Mode="" Description="Maximum size of one dashboard upload request." Type="Variable" Display="advanced" Required="false" Mask="false">268435456000</Config>
+  <Config Name="Meta Graph API version" Target="CARTOON_CLIPPER_META_API_VERSION" Default="v26.0" Mode="" Description="Graph API version; reverify Reel compatibility when changing it." Type="Variable" Display="advanced" Required="false" Mask="false">v26.0</Config>
+  <Config Name="Trust reverse proxy" Target="CARTOON_CLIPPER_TRUST_PROXY" Default="0" Mode="" Description="Set to 1 only after specifying exact trusted proxy CIDRs and an authenticated HTTPS proxy." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+  <Config Name="Trusted proxy CIDRs" Target="CARTOON_CLIPPER_TRUSTED_PROXY_CIDRS" Default="" Mode="" Description="Comma-separated addresses of actual proxy TCP peers; never trust arbitrary clients." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>

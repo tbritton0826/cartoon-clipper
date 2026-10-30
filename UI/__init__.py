@@ -1,0 +1,1 @@
+"""Cartoon Clipper dashboard package."""

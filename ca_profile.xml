@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CommunityApplications>
+  <Profile>Cartoon Clipper creates vertical clips from media you own or are licensed to distribute. This repository contains the Docker application and Unraid template. Support and issue reports: https://github.com/tbritton0826/cartoon-clipper/issues . Facebook publishing requires a separately configured Page token and documented source authorization.</Profile>
+  <Icon>https://raw.githubusercontent.com/tbritton0826/cartoon-clipper/main/Assets/cartoon-clipper.png</Icon>
+  <WebPage>https://github.com/tbritton0826/cartoon-clipper</WebPage>
+</CommunityApplications>

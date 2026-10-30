@@ -1,0 +1,82 @@
+name: Publish approved image
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Annotated release tag to publish
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main' && inputs.release_tag == 'v1.3.1'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag }}
+          fetch-depth: 0
+      - name: Verify annotated tag and release version
+        run: |
+          test "$(git cat-file -t "$RELEASE_TAG")" = tag
+          test "$(cat VERSION | tr -d '\r\n')" = "1.3.1"
+          test "$(git rev-list -n 1 "$RELEASE_TAG")" = "$(git rev-parse origin/main)"
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install test dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Validate release source
+        run: |
+          for script in Scripts/*.sh Tests/*.sh; do bash -n "$script"; done
+          python -m unittest discover -s Tests -v
+          bash Tests/integration-smoke.sh
+          bash Tests/av-sync-smoke.sh
+          bash Tests/clip-90-smoke.sh
+          bash Tests/facebook-publishing-smoke.sh
+          bash Tests/source-automation-smoke.sh
+          python -c "import xml.etree.ElementTree as ET; ET.parse('templates/cartoon-clipper.xml'); ET.parse('ca_profile.xml')"
+          docker compose -f deploy/docker-compose.example.yml config --quiet
+          docker build --build-arg APP_VERSION=1.3.1 -t cartoon-clipper:release-check .
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag }}
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push approved AMD64 image
+        id: image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ghcr.io/tbritton0826/cartoon-clipper:1.3.1
+            ghcr.io/tbritton0826/cartoon-clipper:1.3
+            ghcr.io/tbritton0826/cartoon-clipper:latest
+          build-args: APP_VERSION=1.3.1
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Record immutable digest
+        run: echo "Image digest $IMAGE_DIGEST" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          IMAGE_DIGEST: ${{ steps.image.outputs.digest }}
