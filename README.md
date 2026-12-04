@@ -24,7 +24,7 @@ Copy `deploy/docker-compose.example.yml` and `.env.example` into the same deploy
 docker compose -f docker-compose.example.yml up -d
 ```
 
-The example binds the dashboard to `127.0.0.1:1124` and uses one `/data` volume. Set `CARTOON_CLIPPER_BIND` to a suitable interface only when access is protected. New installations require the published `ghcr.io/tbritton0826/cartoon-clipper:1.3.1` image; the image is not available until the approved release workflow runs. To build locally for testing, use `docker build --build-arg APP_VERSION=1.3.1 -t cartoon-clipper:local .` and change the example image reference to `cartoon-clipper:local` in your own deployment copy.
+The example binds the dashboard to `127.0.0.1:1124` and uses one `/data` volume. Set `CARTOON_CLIPPER_BIND` to a suitable interface only when access is protected. New installations require the published `ghcr.io/tbritton0826/cartoon-clipper:1.3.2` image; the image is not available until the approved release workflow runs. To build locally for testing, use `docker build --build-arg APP_VERSION=1.3.1 -t cartoon-clipper:local .` and change the example image reference to `cartoon-clipper:local` in your own deployment copy.
 
 The source repository's root `docker-compose.yml` is a private production configuration and is intentionally excluded from Git. It is not the public install example.
 
