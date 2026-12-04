@@ -212,6 +212,9 @@ PAGE = r"""
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07111f">
   <title>Cartoon Clipper</title>
+  <link rel="manifest" href="/static/cartoon-clipper.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/cartoon-clipper-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/cartoon-clipper-180.png">
   <style>
     :root {
       color-scheme: dark;

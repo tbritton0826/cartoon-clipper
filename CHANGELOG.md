@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2
+
+- Add the official Cartoon Clipper artwork to the desktop web app manifest, browser tab, and Apple touch icon.
+
 ## 1.3.1 — development
 
 - Set new processing defaults to 90-second vertical master clips while retaining saved duration choices and shorter final clips.
